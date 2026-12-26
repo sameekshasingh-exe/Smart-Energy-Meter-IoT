@@ -8,6 +8,30 @@ An ESP32-based IoT smart energy meter prototype developed using Wokwi simulation
 
 The system simulates supply and load current readings, calculates power and energy consumption, and identifies abnormal current differences.
 
+
+flowchart TD
+    A["Supply Potentiometer<br/>GPIO 34"] --> ESP["ESP32"]
+    B["Load Potentiometer<br/>GPIO 35"] --> ESP
+
+    ESP --> C["Read simulated currents"]
+    C --> D["Calculate current difference"]
+    C --> E["Calculate power and energy"]
+
+    D --> F{"Difference > 0.5 A?"}
+    F -->|Yes| G["Alert = 1"]
+    F -->|No| H["Normal = 0"]
+
+    G --> LCD["16x2 I2C LCD<br/>SDA 21, SCL 22"]
+    H --> LCD
+    E --> LCD
+
+    ESP --> WIFI["Wi-Fi"]
+    WIFI --> TS["ThingSpeak Cloud<br/>Upload every 20 seconds"]
+
+    TS --> DATA["Fields 1–6<br/>Supply, Load, Power,<br/>Energy, Difference, Alert"]
+
+
+
 ## Features
 - ESP32-based monitoring
 - Simulated current sensing using potentiometers

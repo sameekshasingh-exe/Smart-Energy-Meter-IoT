@@ -1,7 +1,7 @@
 # Smart-Energy-Meter-IoT
 ESP32-based smart energy meter with simulated current imbalance detection and IoT monitoring.
 
-# Smart Energy Meter with Electricity Theft Alert
+Smart Energy Meter with Electricity Theft Alert
 
 ## Project Overview
 An ESP32-based IoT smart energy meter prototype developed using Wokwi simulation and ThingSpeak cloud monitoring.

@@ -66,3 +66,14 @@ not confirmed electricity theft.
 - Improved theft detection
 - PCB design
 - Mobile monitoring dashboard
+
+## Simulation Results
+
+### 1. Normal Operation
+![Normal Operation](images/01-normal-operation.webp)
+
+### 2. Alert Triggered
+![Alert Triggered](images/02-alert-triggered.webp)
+
+### 3. ThingSpeak IoT Dashboard
+![ThingSpeak Dashboard](images/03-thingspeak-dashboard.webp)

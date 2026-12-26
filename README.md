@@ -8,6 +8,7 @@ An ESP32-based IoT smart energy meter prototype developed using Wokwi simulation
 
 The system simulates supply and load current readings, calculates power and energy consumption, and identifies abnormal current differences.
 
+<img width="1576" height="1564" alt="image" src="https://github.com/user-attachments/assets/427e3279-17d7-4cf2-932a-74f23b3f08cc" />
 
 flowchart TD
     A["Supply Potentiometer<br/>GPIO 34"] --> ESP["ESP32"]

@@ -8,11 +8,14 @@ An ESP32-based IoT smart energy meter prototype developed using Wokwi simulation
 
 The system simulates supply and load current readings, calculates power and energy consumption, and identifies abnormal current differences.
 
-<img width="1576" height="1564" alt="image" src="https://github.com/user-attachments/assets/427e3279-17d7-4cf2-932a-74f23b3f08cc" />
 
+
+## System Architecture
+
+```mermaid
 flowchart TD
-    A["Supply Potentiometer<br/>GPIO 34"] --> ESP["ESP32"]
-    B["Load Potentiometer<br/>GPIO 35"] --> ESP
+    A["Supply Potentiometer (GPIO 34)"] --> ESP["ESP32"]
+    B["Load Potentiometer (GPIO 35)"] --> ESP
 
     ESP --> C["Read simulated currents"]
     C --> D["Calculate current difference"]
@@ -22,15 +25,14 @@ flowchart TD
     F -->|Yes| G["Alert = 1"]
     F -->|No| H["Normal = 0"]
 
-    G --> LCD["16x2 I2C LCD<br/>SDA 21, SCL 22"]
+    G --> LCD["16x2 I2C LCD"]
     H --> LCD
     E --> LCD
 
     ESP --> WIFI["Wi-Fi"]
-    WIFI --> TS["ThingSpeak Cloud<br/>Upload every 20 seconds"]
-
-    TS --> DATA["Fields 1–6<br/>Supply, Load, Power,<br/>Energy, Difference, Alert"]
-
+    WIFI --> TS["ThingSpeak Cloud"]
+    TS --> DATA["Upload data every 20 seconds"]
+```
 
 
 ## Features
@@ -102,3 +104,27 @@ not confirmed electricity theft.
 
 ### 3. ThingSpeak IoT Dashboard
 ![ThingSpeak Dashboard](images/03-thingspeak-dashboard.webp)
+
+
+
+## Testing and Results
+
+| Test Case | Supply (A) | Load (A) | Difference (A) | Expected Result | Observed Result |
+|---|---:|---:|---:|---|---|
+| Normal Operation | 0.00 | 0.00 | 0.00 | Normal | Passed |
+| Current Imbalance | 2.00 | 0.00 | 2.00 | Theft Alert | Passed |
+
+### Test Observations
+
+- Normal condition: LCD displays NORMAL STATUS.
+- Current difference above 0.5 A: LCD displays ALERT.
+- Alert status is uploaded to ThingSpeak through Field 6.
+- Sensor readings and calculated values are displayed on the cloud dashboard.
+
+### Project Limitations
+
+- Current readings are simulated using potentiometers.
+- Theft detection is based on current imbalance, not actual verification of electricity theft.
+- Energy calculation uses the assumed supply voltage in the simulation.
+- The project has been tested in the Wokwi simulation environment.
+
